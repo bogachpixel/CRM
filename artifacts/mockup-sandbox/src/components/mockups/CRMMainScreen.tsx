@@ -374,15 +374,16 @@ function DoItNowCard({
         <div style={{ fontSize: 12, color: colors.textMuted, marginBottom: 10 }}>{context}</div>
         <button
           style={{
-            background: `linear-gradient(135deg, ${colors.gold}, ${colors.goldDark})`,
+            background: `linear-gradient(145deg, ${colors.goldLight}B8, ${colors.goldDark}F5)`,
             color: colors.white,
-            border: "none",
+            border: "1.5px solid rgba(255,255,255,0.42)",
             borderRadius: 12,
             padding: "8px 16px",
             fontSize: 12,
             fontWeight: 700,
             cursor: "pointer",
-            boxShadow: `0 3px 10px ${colors.shadowGold}`,
+            boxShadow: `0 6px 18px ${colors.shadowGold}, inset 0 1.5px 0 rgba(255,255,255,0.52), inset 0 -1px 0 rgba(0,0,0,0.12)`,
+            textShadow: "0 1px 2px rgba(120,80,20,0.25)",
           }}
         >
           💬 Написать сейчас
@@ -515,14 +516,15 @@ function FollowUpFocusCard({
       <button
         style={{
           width: "100%",
-          background: colors.beige,
+          background: `linear-gradient(145deg, #FFFFFF, ${colors.beige})`,
           color: colors.goldDark,
-          border: `1px solid ${colors.border}`,
+          border: `1.5px solid rgba(201,168,76,0.22)`,
           borderRadius: 10,
           padding: "7px",
           fontSize: 11,
           fontWeight: 700,
           cursor: "pointer",
+          boxShadow: `3px 3px 7px rgba(107,78,42,0.12), -1px -1px 4px rgba(255,255,255,0.90), inset 1px 1px 3px rgba(107,78,42,0.05)`,
         }}
       >
         ↩ Follow-up
