@@ -242,7 +242,8 @@ export default function CRMContactCard() {
                 width: 64,
                 height: 64,
                 borderRadius: 20,
-                background: `linear-gradient(135deg, ${colors.goldLight}, ${colors.gold})`,
+                background: `linear-gradient(145deg, ${colors.goldLight}C0, ${colors.gold}F0)`,
+                border: "1.5px solid rgba(255,255,255,0.60)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -250,8 +251,17 @@ export default function CRMContactCard() {
                 fontWeight: 700,
                 color: colors.white,
                 flexShrink: 0,
+                position: "relative",
+                overflow: "hidden",
+                boxShadow: `0 8px 24px ${colors.goldDark}45, inset 0 2px 0 rgba(255,255,255,0.70), inset 3px 4px 8px rgba(255,255,255,0.32)`,
               }}
             >
+              <div style={{
+                position: "absolute", top: 2, left: 3,
+                width: "58%", height: "44%",
+                background: "linear-gradient(150deg, rgba(255,255,255,0.55), rgba(255,255,255,0.06))",
+                borderRadius: "50%", pointerEvents: "none",
+              }} />
               МС
             </div>
             <div style={{ flex: 1 }}>

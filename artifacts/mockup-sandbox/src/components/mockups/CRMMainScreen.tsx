@@ -326,13 +326,14 @@ function DoItNowCard({
           }}
         />
       )}
-      {/* Avatar */}
+      {/* Avatar — glass neumorphism */}
       <div
         style={{
           width: 50,
           height: 50,
           borderRadius: 16,
-          background: `linear-gradient(135deg, ${gradient[0]}, ${gradient[1]})`,
+          background: `linear-gradient(145deg, ${gradient[0]}C0, ${gradient[1]}F0)`,
+          border: "1.5px solid rgba(255,255,255,0.55)",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -340,9 +341,17 @@ function DoItNowCard({
           fontWeight: 700,
           color: colors.white,
           flexShrink: 0,
-          boxShadow: `0 3px 10px ${gradient[1]}50`,
+          position: "relative",
+          overflow: "hidden",
+          boxShadow: `0 6px 20px ${gradient[1]}55, inset 0 1.5px 0 rgba(255,255,255,0.65), inset 2px 3px 7px rgba(255,255,255,0.28)`,
         }}
       >
+        <div style={{
+          position: "absolute", top: 1, left: 2,
+          width: "62%", height: "48%",
+          background: "linear-gradient(150deg, rgba(255,255,255,0.55), rgba(255,255,255,0.05))",
+          borderRadius: "50%", pointerEvents: "none",
+        }} />
         {initials}
       </div>
       {/* Info */}
@@ -462,7 +471,8 @@ function FollowUpFocusCard({
             width: 38,
             height: 38,
             borderRadius: 12,
-            background: `linear-gradient(135deg, ${gradient[0]}, ${gradient[1]})`,
+            background: `linear-gradient(145deg, ${gradient[0]}C0, ${gradient[1]}F0)`,
+            border: "1.5px solid rgba(255,255,255,0.55)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -470,8 +480,17 @@ function FollowUpFocusCard({
             fontWeight: 700,
             color: colors.white,
             flexShrink: 0,
+            position: "relative",
+            overflow: "hidden",
+            boxShadow: `0 4px 14px ${gradient[1]}50, inset 0 1.5px 0 rgba(255,255,255,0.65), inset 1.5px 2px 5px rgba(255,255,255,0.25)`,
           }}
         >
+          <div style={{
+            position: "absolute", top: 1, left: 1,
+            width: "58%", height: "45%",
+            background: "linear-gradient(150deg, rgba(255,255,255,0.52), rgba(255,255,255,0.05))",
+            borderRadius: "50%", pointerEvents: "none",
+          }} />
           {initials}
         </div>
         <div>

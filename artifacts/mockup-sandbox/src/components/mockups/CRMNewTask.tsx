@@ -253,15 +253,25 @@ export default function CRMNewTask() {
                 width: 36,
                 height: 36,
                 borderRadius: 12,
-                background: `linear-gradient(135deg, ${colors.goldLight}, ${colors.gold})`,
+                background: `linear-gradient(145deg, ${colors.goldLight}C0, ${colors.gold}F0)`,
+                border: "1.5px solid rgba(255,255,255,0.55)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 fontSize: 14,
                 fontWeight: 700,
                 color: colors.white,
+                position: "relative",
+                overflow: "hidden",
+                boxShadow: `0 4px 14px ${colors.goldDark}45, inset 0 1.5px 0 rgba(255,255,255,0.65), inset 2px 2px 5px rgba(255,255,255,0.28)`,
               }}
             >
+              <div style={{
+                position: "absolute", top: 1, left: 1,
+                width: "58%", height: "44%",
+                background: "linear-gradient(150deg, rgba(255,255,255,0.52), rgba(255,255,255,0.05))",
+                borderRadius: "50%", pointerEvents: "none",
+              }} />
               МС
             </div>
             <div>

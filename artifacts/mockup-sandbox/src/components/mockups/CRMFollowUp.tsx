@@ -72,7 +72,8 @@ function ContactCard({
             width: 46,
             height: 46,
             borderRadius: 15,
-            background: `linear-gradient(135deg, ${gradientStart}, ${gradientEnd})`,
+            background: `linear-gradient(145deg, ${gradientStart}C0, ${gradientEnd}F0)`,
+            border: "1.5px solid rgba(255,255,255,0.55)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -80,8 +81,17 @@ function ContactCard({
             fontWeight: 700,
             color: colors.white,
             flexShrink: 0,
+            position: "relative",
+            overflow: "hidden",
+            boxShadow: `0 5px 16px ${gradientEnd}50, inset 0 1.5px 0 rgba(255,255,255,0.65), inset 2px 2px 6px rgba(255,255,255,0.28)`,
           }}
         >
+          <div style={{
+            position: "absolute", top: 1, left: 2,
+            width: "60%", height: "46%",
+            background: "linear-gradient(150deg, rgba(255,255,255,0.52), rgba(255,255,255,0.06))",
+            borderRadius: "50%", pointerEvents: "none",
+          }} />
           {initials}
         </div>
         <div style={{ flex: 1 }}>
