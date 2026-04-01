@@ -5,6 +5,7 @@ export const modules: ModuleMap = {
   "./components/mockups/CRMDesignSystem.tsx": () => import("../components/mockups/CRMDesignSystem.tsx"),
   "./components/mockups/CRMEmptyStates.tsx": () => import("../components/mockups/CRMEmptyStates.tsx"),
   "./components/mockups/CRMFollowUp.tsx": () => import("../components/mockups/CRMFollowUp.tsx"),
+  "./components/mockups/CRMGallery.tsx": () => import("../components/mockups/CRMGallery.tsx"),
   "./components/mockups/CRMMainScreen.tsx": () => import("../components/mockups/CRMMainScreen.tsx"),
   "./components/mockups/CRMNewTask.tsx": () => import("../components/mockups/CRMNewTask.tsx"),
   "./components/mockups/CRMReminders.tsx": () => import("../components/mockups/CRMReminders.tsx")
