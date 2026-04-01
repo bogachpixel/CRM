@@ -102,8 +102,8 @@ function DayHeader() {
           <circle cx="215" cy="94" r="1.5" fill="#EDD8BC" opacity="0.5" />
         </g>
 
-        {/* ── Открытая книга ── */}
-        <g filter="url(#softShadow)" opacity="0.92">
+        {/* ── Открытая книга (фоновый watermark) ── */}
+        <g filter="url(#softShadow)" opacity="0.18">
           {/* Тень книги */}
           <ellipse cx="100" cy="170" rx="72" ry="7" fill="#A07830" opacity="0.12" />
 
@@ -130,21 +130,22 @@ function DayHeader() {
           {/* Заголовок левой страницы */}
           <rect x="34" y="86" width="42" height="4" rx="2" fill="#A07830" opacity="0.28" />
 
-          {/* График роста — правая страница */}
-          {/* Подпись */}
-          <rect x="112" y="86" width="36" height="3" rx="1.5" fill="#A07830" opacity="0.25" />
+        </g>
+
+        {/* ── График роста — отдельный яркий блок ── */}
+        <g opacity="0.88">
           {/* Оси */}
-          <line x1="114" y1="100" x2="114" y2="148" stroke="#A07830" strokeWidth="1" opacity="0.25" />
-          <line x1="114" y1="148" x2="164" y2="148" stroke="#A07830" strokeWidth="1" opacity="0.25" />
+          <line x1="114" y1="98" x2="114" y2="150" stroke="#A07830" strokeWidth="1.2" opacity="0.45" />
+          <line x1="112" y1="150" x2="168" y2="150" stroke="#A07830" strokeWidth="1.2" opacity="0.45" />
           {/* Столбики роста */}
-          <rect x="120" y="132" width="8" height="16" rx="2" fill="#C9A84C" opacity="0.35" />
-          <rect x="133" y="122" width="8" height="26" rx="2" fill="#C9A84C" opacity="0.45" />
-          <rect x="146" y="110" width="8" height="38" rx="2" fill="#C9A84C" opacity="0.58" />
-          <rect x="159" y="100" width="8" height="48" rx="2" fill="#C9A84C" opacity="0.7" />
+          <rect x="119" y="134" width="9" height="16" rx="2.5" fill="#E8C97A" />
+          <rect x="132" y="122" width="9" height="28" rx="2.5" fill="#D4A840" />
+          <rect x="145" y="109" width="9" height="41" rx="2.5" fill="#C9A84C" />
+          <rect x="158" y="98" width="9" height="52" rx="2.5" fill="#A07830" />
           {/* Линия тренда */}
-          <path d="M124 133 L137 123 L150 111 L163 101" stroke="#A07830" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="2 2" opacity="0.4" />
-          {/* Стрелка роста */}
-          <path d="M163 101 L165 96 L167 101" stroke="#A07830" strokeWidth="1.5" fill="none" opacity="0.45" />
+          <path d="M123 135 L136 123 L149 111 L162 99" stroke="#6B4E2A" strokeWidth="2" strokeLinecap="round" strokeDasharray="3 2.5" />
+          {/* Стрелка вверх */}
+          <polyline points="158,104 162,97 166,104" stroke="#6B4E2A" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
         </g>
 
         {/* ── Перьевая ручка ── */}
