@@ -35,37 +35,141 @@ function DayHeader() {
         overflow: "hidden",
       }}
     >
-      {/* Фоновая иллюстрация — книга + силуэты */}
+      {/* Hero-иллюстрация: книга + деловые персонажи + рост */}
       <svg
-        style={{ position: "absolute", top: 0, right: -8, opacity: 0.14, width: 200, height: 180 }}
-        viewBox="0 0 200 180"
+        style={{ position: "absolute", top: -4, right: -14, width: 248, height: 210, pointerEvents: "none", opacity: 0.55 }}
+        viewBox="0 0 248 210"
         fill="none"
       >
-        {/* Открытая книга */}
-        <ellipse cx="100" cy="145" rx="75" ry="8" fill={colors.goldDark} />
-        <path d="M28 55 Q100 38 172 55 L172 138 Q100 122 28 138 Z" fill={colors.gold} opacity="0.55" />
-        <path d="M28 55 Q100 72 172 55" stroke={colors.goldDark} strokeWidth="1.5" fill="none" />
-        <path d="M100 50 L100 138" stroke={colors.goldDark} strokeWidth="1.2" />
-        {[82,96,110,124].map((y) => (
-          <line key={y} x1="38" y1={y} x2="94" y2={y-1} stroke={colors.goldDark} strokeWidth="0.8" opacity="0.4" />
-        ))}
-        {[82,96,110,124].map((y) => (
-          <line key={y+"r"} x1="106" y1={y-1} x2="162" y2={y} stroke={colors.goldDark} strokeWidth="0.8" opacity="0.4" />
-        ))}
-        {/* Ручка */}
-        <g transform="rotate(-28 175 38)">
-          <rect x="170" y="18" width="5" height="34" rx="2" fill={colors.gold} />
-          <polygon points="170,52 175,52 172.5,64" fill={colors.goldDark} />
-          <rect x="169" y="16" width="7" height="5" rx="1" fill={colors.warmBrown} opacity="0.8" />
+        <defs>
+          <linearGradient id="bookPageL" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#FDF6EA" />
+            <stop offset="100%" stopColor="#EDD8BC" />
+          </linearGradient>
+          <linearGradient id="bookPageR" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#F5E8D0" />
+            <stop offset="100%" stopColor="#E5CFA8" />
+          </linearGradient>
+          <linearGradient id="coverGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#C9A84C" stopOpacity="0.85" />
+            <stop offset="100%" stopColor="#A07830" stopOpacity="0.9" />
+          </linearGradient>
+          <linearGradient id="person1Grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#8B6940" />
+            <stop offset="100%" stopColor="#6B4E2A" />
+          </linearGradient>
+          <linearGradient id="person2Grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#A07830" />
+            <stop offset="100%" stopColor="#7A5A20" />
+          </linearGradient>
+          <filter id="softShadow">
+            <feDropShadow dx="0" dy="4" stdDeviation="6" floodColor="#6B4E2A" floodOpacity="0.18" />
+          </filter>
+        </defs>
+
+        {/* ── Деловой персонаж 1 (задний, чуть темнее) ── */}
+        <g opacity="0.28">
+          {/* Голова */}
+          <ellipse cx="186" cy="28" rx="9" ry="10" fill="url(#person1Grad)" />
+          {/* Шея */}
+          <rect x="183" y="36" width="6" height="7" rx="2" fill="#9B7A52" />
+          {/* Плечи / пиджак */}
+          <path d="M168 50 Q175 42 183 44 L189 44 Q197 42 204 50 L208 110 H164 Z" fill="url(#person1Grad)" />
+          {/* Лацканы */}
+          <path d="M183 44 L179 58 L186 55 L193 58 L189 44" fill="#C9A84C" opacity="0.5" />
+          {/* Галстук */}
+          <path d="M184 46 L182 66 L186 70 L190 66 L188 46 Z" fill="#C9A84C" opacity="0.6" />
+          {/* Рубашка-воротник */}
+          <path d="M183 44 L185 50 L187 44" stroke="#EDD8BC" strokeWidth="1.2" fill="none" />
         </g>
-        {/* Деловые силуэты */}
+
+        {/* ── Деловой персонаж 2 (передний, ярче) ── */}
+        <g opacity="0.38">
+          {/* Голова */}
+          <ellipse cx="215" cy="35" rx="10" ry="11" fill="url(#person2Grad)" />
+          {/* Волосы (тёмный акцент) */}
+          <path d="M205 32 Q215 22 225 32 Q222 26 215 24 Q208 26 205 32Z" fill="#5A3A10" opacity="0.5" />
+          {/* Шея */}
+          <rect x="212" y="44" width="6" height="8" rx="2" fill="#9B7A52" />
+          {/* Плечи / пиджак — приталенный */}
+          <path d="M195 60 Q205 50 212 52 L218 52 Q225 50 235 60 L240 120 H190 Z" fill="url(#person2Grad)" />
+          {/* Лацканы */}
+          <path d="M212 52 L207 68 L215 64 L223 68 L218 52" fill="#E8C97A" opacity="0.45" />
+          {/* Галстук */}
+          <path d="M213 54 L211 76 L215 81 L219 76 L217 54 Z" fill="#C9A84C" opacity="0.65" />
+          {/* Пуговицы */}
+          <circle cx="215" cy="86" r="1.5" fill="#EDD8BC" opacity="0.5" />
+          <circle cx="215" cy="94" r="1.5" fill="#EDD8BC" opacity="0.5" />
+        </g>
+
+        {/* ── Открытая книга ── */}
+        <g filter="url(#softShadow)" opacity="0.92">
+          {/* Тень книги */}
+          <ellipse cx="100" cy="170" rx="72" ry="7" fill="#A07830" opacity="0.12" />
+
+          {/* Обложка (нижний слой) */}
+          <path d="M22 80 L22 162 Q22 168 28 168 L98 168 L98 74 Q60 68 22 80Z" fill="url(#coverGrad)" />
+          <path d="M178 80 L178 162 Q178 168 172 168 L102 168 L102 74 Q140 68 178 80Z" fill="url(#coverGrad)" />
+
+          {/* Левая страница */}
+          <path d="M26 82 Q62 72 98 76 L98 164 Q62 160 26 162 Z" fill="url(#bookPageL)" />
+          {/* Правая страница */}
+          <path d="M102 76 Q138 72 174 82 L174 162 Q138 160 102 164 Z" fill="url(#bookPageR)" />
+
+          {/* Корешок (центр) */}
+          <path d="M98 76 Q100 75 102 76 L102 164 Q100 165 98 164 Z" fill="#C9A84C" opacity="0.8" />
+
+          {/* Линии текста — левая страница */}
+          {[96,106,116,126,136,146].map((y, i) => (
+            <line
+              key={`ll${i}`}
+              x1="34" y1={y} x2={i < 2 ? 88 : i < 4 ? 82 : 78} y2={y - 1}
+              stroke="#A07830" strokeWidth="1.1" opacity="0.22"
+            />
+          ))}
+          {/* Заголовок левой страницы */}
+          <rect x="34" y="86" width="42" height="4" rx="2" fill="#A07830" opacity="0.28" />
+
+          {/* График роста — правая страница */}
+          {/* Подпись */}
+          <rect x="112" y="86" width="36" height="3" rx="1.5" fill="#A07830" opacity="0.25" />
+          {/* Оси */}
+          <line x1="114" y1="100" x2="114" y2="148" stroke="#A07830" strokeWidth="1" opacity="0.25" />
+          <line x1="114" y1="148" x2="164" y2="148" stroke="#A07830" strokeWidth="1" opacity="0.25" />
+          {/* Столбики роста */}
+          <rect x="120" y="132" width="8" height="16" rx="2" fill="#C9A84C" opacity="0.35" />
+          <rect x="133" y="122" width="8" height="26" rx="2" fill="#C9A84C" opacity="0.45" />
+          <rect x="146" y="110" width="8" height="38" rx="2" fill="#C9A84C" opacity="0.58" />
+          <rect x="159" y="100" width="8" height="48" rx="2" fill="#C9A84C" opacity="0.7" />
+          {/* Линия тренда */}
+          <path d="M124 133 L137 123 L150 111 L163 101" stroke="#A07830" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="2 2" opacity="0.4" />
+          {/* Стрелка роста */}
+          <path d="M163 101 L165 96 L167 101" stroke="#A07830" strokeWidth="1.5" fill="none" opacity="0.45" />
+        </g>
+
+        {/* ── Перьевая ручка ── */}
+        <g opacity="0.55" transform="rotate(-22 88 62)">
+          {/* Корпус ручки */}
+          <rect x="56" y="52" width="8" height="46" rx="4" fill="#C9A84C" />
+          {/* Зажим */}
+          <rect x="62" y="54" width="2" height="38" rx="1" fill="#A07830" opacity="0.7" />
+          {/* Кольцо */}
+          <rect x="55" y="74" width="10" height="4" rx="1" fill="#A07830" opacity="0.8" />
+          {/* Наконечник */}
+          <path d="M57 98 L63 98 L60 112 Z" fill="#7A5A20" />
+          {/* Блик */}
+          <rect x="57" y="56" width="2.5" height="18" rx="1.5" fill="#FDF6EA" opacity="0.5" />
+        </g>
+
+        {/* ── Акцент: звёздочки / блик света (premium touch) ── */}
         <g opacity="0.3">
-          <circle cx="152" cy="26" r="7" fill={colors.warmBrown} />
-          <path d="M142 50 Q152 40 162 50 L164 72 H140 Z" fill={colors.warmBrown} />
-          <circle cx="173" cy="22" r="6" fill={colors.goldDark} />
-          <path d="M164 44 Q173 35 182 44 L184 65 H162 Z" fill={colors.goldDark} />
-          <circle cx="130" cy="30" r="6" fill={colors.warmBrownLight} />
-          <path d="M120 53 Q130 44 140 53 L142 72 H118 Z" fill={colors.warmBrownLight} />
+          <circle cx="32" cy="48" r="2" fill="#C9A84C" />
+          <circle cx="36" cy="44" r="1" fill="#C9A84C" />
+          <circle cx="28" cy="45" r="1.2" fill="#C9A84C" />
+        </g>
+        <g opacity="0.22">
+          <circle cx="168" cy="52" r="2.5" fill="#E8C97A" />
+          <circle cx="173" cy="47" r="1.2" fill="#E8C97A" />
         </g>
       </svg>
 
