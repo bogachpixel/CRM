@@ -35,142 +35,169 @@ function DayHeader() {
         overflow: "hidden",
       }}
     >
-      {/* Hero-иллюстрация: книга + деловые персонажи + рост */}
+      {/* Hero: Паук + паутина — символ сетевика */}
       <svg
-        style={{ position: "absolute", top: -4, right: -14, width: 248, height: 210, pointerEvents: "none", opacity: 0.55 }}
+        style={{ position: "absolute", top: -6, right: -18, width: 256, height: 216, pointerEvents: "none", opacity: 0.68 }}
         viewBox="0 0 248 210"
         fill="none"
       >
         <defs>
-          <linearGradient id="bookPageL" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#FDF6EA" />
-            <stop offset="100%" stopColor="#EDD8BC" />
-          </linearGradient>
-          <linearGradient id="bookPageR" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#F5E8D0" />
-            <stop offset="100%" stopColor="#E5CFA8" />
-          </linearGradient>
-          <linearGradient id="coverGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#C9A84C" stopOpacity="0.85" />
-            <stop offset="100%" stopColor="#A07830" stopOpacity="0.9" />
-          </linearGradient>
-          <linearGradient id="person1Grad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#8B6940" />
-            <stop offset="100%" stopColor="#6B4E2A" />
-          </linearGradient>
-          <linearGradient id="person2Grad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#A07830" />
-            <stop offset="100%" stopColor="#7A5A20" />
-          </linearGradient>
-          <filter id="softShadow">
-            <feDropShadow dx="0" dy="4" stdDeviation="6" floodColor="#6B4E2A" floodOpacity="0.18" />
+          <radialGradient id="webGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#E8C97A" stopOpacity="0.25" />
+            <stop offset="100%" stopColor="#A07830" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="spiderBodyGrad" cx="38%" cy="28%" r="72%">
+            <stop offset="0%" stopColor="#9B7A40" />
+            <stop offset="50%" stopColor="#6B4E2A" />
+            <stop offset="100%" stopColor="#3A2408" />
+          </radialGradient>
+          <radialGradient id="abdomenGrad" cx="40%" cy="25%" r="70%">
+            <stop offset="0%" stopColor="#8B6230" />
+            <stop offset="60%" stopColor="#5A3A10" />
+            <stop offset="100%" stopColor="#2C1A04" />
+          </radialGradient>
+          <filter id="spiderShadow">
+            <feDropShadow dx="0" dy="2" stdDeviation="3" floodColor="#6B4E2A" floodOpacity="0.55" />
+          </filter>
+          <filter id="webGlowFilter">
+            <feGaussianBlur stdDeviation="1.5" result="blur" />
+            <feComposite in="SourceGraphic" in2="blur" operator="over" />
           </filter>
         </defs>
 
-        {/* ── Деловой персонаж 1 (задний, чуть темнее) ── */}
-        <g opacity="0.28">
-          {/* Голова */}
-          <ellipse cx="186" cy="28" rx="9" ry="10" fill="url(#person1Grad)" />
-          {/* Шея */}
-          <rect x="183" y="36" width="6" height="7" rx="2" fill="#9B7A52" />
-          {/* Плечи / пиджак */}
-          <path d="M168 50 Q175 42 183 44 L189 44 Q197 42 204 50 L208 110 H164 Z" fill="url(#person1Grad)" />
-          {/* Лацканы */}
-          <path d="M183 44 L179 58 L186 55 L193 58 L189 44" fill="#C9A84C" opacity="0.5" />
-          {/* Галстук */}
-          <path d="M184 46 L182 66 L186 70 L190 66 L188 46 Z" fill="#C9A84C" opacity="0.6" />
-          {/* Рубашка-воротник */}
-          <path d="M183 44 L185 50 L187 44" stroke="#EDD8BC" strokeWidth="1.2" fill="none" />
+        {/* ── Фоновое свечение паутины ── */}
+        <ellipse cx="168" cy="102" rx="72" ry="72" fill="url(#webGlow)" />
+
+        {/* ── 8 лучей паутины ── */}
+        <g stroke="#A07830" strokeLinecap="round" opacity="0.62">
+          <line x1="168" y1="102" x2="236" y2="102" strokeWidth="0.9" />
+          <line x1="168" y1="102" x2="219" y2="150" strokeWidth="0.85" />
+          <line x1="168" y1="102" x2="168" y2="170" strokeWidth="0.85" />
+          <line x1="168" y1="102" x2="117" y2="150" strokeWidth="0.85" />
+          <line x1="168" y1="102" x2="100" y2="102" strokeWidth="0.9" />
+          <line x1="168" y1="102" x2="117" y2="54" strokeWidth="0.85" />
+          <line x1="168" y1="102" x2="168" y2="34" strokeWidth="0.9" />
+          <line x1="168" y1="102" x2="219" y2="54" strokeWidth="0.85" />
         </g>
 
-        {/* ── Деловой персонаж 2 (передний, ярче) ── */}
-        <g opacity="0.38">
-          {/* Голова */}
-          <ellipse cx="215" cy="35" rx="10" ry="11" fill="url(#person2Grad)" />
-          {/* Волосы (тёмный акцент) */}
-          <path d="M205 32 Q215 22 225 32 Q222 26 215 24 Q208 26 205 32Z" fill="#5A3A10" opacity="0.5" />
-          {/* Шея */}
-          <rect x="212" y="44" width="6" height="8" rx="2" fill="#9B7A52" />
-          {/* Плечи / пиджак — приталенный */}
-          <path d="M195 60 Q205 50 212 52 L218 52 Q225 50 235 60 L240 120 H190 Z" fill="url(#person2Grad)" />
-          {/* Лацканы */}
-          <path d="M212 52 L207 68 L215 64 L223 68 L218 52" fill="#E8C97A" opacity="0.45" />
-          {/* Галстук */}
-          <path d="M213 54 L211 76 L215 81 L219 76 L217 54 Z" fill="#C9A84C" opacity="0.65" />
-          {/* Пуговицы */}
-          <circle cx="215" cy="86" r="1.5" fill="#EDD8BC" opacity="0.5" />
-          <circle cx="215" cy="94" r="1.5" fill="#EDD8BC" opacity="0.5" />
+        {/* ── Кольцо 1 (r≈14) ── */}
+        <polygon
+          points="182,102 178,112 168,116 158,112 154,102 158,92 168,88 178,92"
+          stroke="#C9A84C" strokeWidth="1.0" fill="none" opacity="0.72"
+        />
+        {/* ── Кольцо 2 (r≈27) ── */}
+        <polygon
+          points="195,102 187,121 168,129 149,121 141,102 149,83 168,75 187,83"
+          stroke="#C9A84C" strokeWidth="0.9" fill="none" opacity="0.62"
+        />
+        {/* ── Кольцо 3 (r≈41) ── */}
+        <polygon
+          points="209,102 197,131 168,143 139,131 127,102 139,73 168,61 197,73"
+          stroke="#C9A84C" strokeWidth="0.8" fill="none" opacity="0.50"
+        />
+        {/* ── Кольцо 4 (r≈55) ── */}
+        <polygon
+          points="223,102 207,141 168,157 129,141 113,102 129,63 168,47 207,63"
+          stroke="#C9A84C" strokeWidth="0.7" fill="none" opacity="0.38"
+        />
+        {/* ── Кольцо 5 — внешнее (r≈68) ── */}
+        <polygon
+          points="236,102 219,150 168,170 117,150 100,102 117,54 168,34 219,54"
+          stroke="#C9A84C" strokeWidth="0.6" fill="none" opacity="0.26"
+        />
+
+        {/* ── Узлы на пересечениях (jewel dots) ── */}
+        <g fill="#C9A84C">
+          {/* Кольцо 1 */}
+          <circle cx="182" cy="102" r="1.8" opacity="0.75" />
+          <circle cx="178" cy="112" r="1.5" opacity="0.65" />
+          <circle cx="168" cy="116" r="1.5" opacity="0.65" />
+          <circle cx="158" cy="112" r="1.5" opacity="0.65" />
+          <circle cx="154" cy="102" r="1.8" opacity="0.75" />
+          <circle cx="158" cy="92" r="1.5" opacity="0.65" />
+          <circle cx="168" cy="88" r="1.5" opacity="0.65" />
+          <circle cx="178" cy="92" r="1.5" opacity="0.65" />
+          {/* Кольцо 2 */}
+          <circle cx="195" cy="102" r="1.5" opacity="0.55" />
+          <circle cx="187" cy="121" r="1.4" opacity="0.50" />
+          <circle cx="168" cy="129" r="1.4" opacity="0.50" />
+          <circle cx="149" cy="121" r="1.4" opacity="0.50" />
+          <circle cx="141" cy="102" r="1.5" opacity="0.55" />
+          <circle cx="149" cy="83" r="1.4" opacity="0.50" />
+          <circle cx="168" cy="75" r="1.4" opacity="0.50" />
+          <circle cx="187" cy="83" r="1.4" opacity="0.50" />
+          {/* Кольцо 3 */}
+          <circle cx="209" cy="102" r="1.3" opacity="0.40" />
+          <circle cx="197" cy="131" r="1.2" opacity="0.38" />
+          <circle cx="168" cy="143" r="1.2" opacity="0.38" />
+          <circle cx="139" cy="131" r="1.2" opacity="0.38" />
+          <circle cx="127" cy="102" r="1.3" opacity="0.40" />
+          <circle cx="139" cy="73" r="1.2" opacity="0.38" />
+          <circle cx="168" cy="61" r="1.2" opacity="0.38" />
+          <circle cx="197" cy="73" r="1.2" opacity="0.38" />
         </g>
 
-        {/* ── Открытая книга (фоновый watermark) ── */}
-        <g filter="url(#softShadow)" opacity="0.18">
-          {/* Тень книги */}
-          <ellipse cx="100" cy="170" rx="72" ry="7" fill="#A07830" opacity="0.12" />
+        {/* ── Нить шёлка сверху (паук спускается) ── */}
+        <line x1="168" y1="34" x2="168" y2="88" stroke="#A07830" strokeWidth="0.7" opacity="0.55" strokeDasharray="2 3" />
 
-          {/* Обложка (нижний слой) */}
-          <path d="M22 80 L22 162 Q22 168 28 168 L98 168 L98 74 Q60 68 22 80Z" fill="url(#coverGrad)" />
-          <path d="M178 80 L178 162 Q178 168 172 168 L102 168 L102 74 Q140 68 178 80Z" fill="url(#coverGrad)" />
+        {/* ── Паук ── */}
+        <g filter="url(#spiderShadow)">
+          {/* Лапки — левая сторона (4 штуки) */}
+          <g stroke="#5A3A10" strokeWidth="1.3" strokeLinecap="round" opacity="0.85">
+            <path d="M 160 96 Q 146 82 130 76" />
+            <path d="M 159 100 Q 144 97 128 98" />
+            <path d="M 159 106 Q 144 114 130 122" />
+            <path d="M 160 110 Q 147 122 138 136" />
+          </g>
+          {/* Лапки — правая сторона (4 штуки) */}
+          <g stroke="#5A3A10" strokeWidth="1.3" strokeLinecap="round" opacity="0.85">
+            <path d="M 176 96 Q 190 82 206 76" />
+            <path d="M 177 100 Q 192 97 208 98" />
+            <path d="M 177 106 Q 192 114 206 122" />
+            <path d="M 176 110 Q 189 122 198 136" />
+          </g>
 
-          {/* Левая страница */}
-          <path d="M26 82 Q62 72 98 76 L98 164 Q62 160 26 162 Z" fill="url(#bookPageL)" />
-          {/* Правая страница */}
-          <path d="M102 76 Q138 72 174 82 L174 162 Q138 160 102 164 Z" fill="url(#bookPageR)" />
+          {/* Брюшко (abdomen) — крупный овал внизу */}
+          <ellipse cx="168" cy="116" rx="13" ry="17" fill="url(#abdomenGrad)" />
+          {/* Узор на брюшке — золотой акцент */}
+          <ellipse cx="168" cy="111" rx="5" ry="4" fill="#C9A84C" opacity="0.28" />
+          <ellipse cx="168" cy="119" rx="4" ry="3.5" fill="#C9A84C" opacity="0.18" />
+          {/* Блик на брюшке */}
+          <ellipse cx="164" cy="109" rx="3.5" ry="2.5" fill="rgba(255,255,255,0.18)" />
 
-          {/* Корешок (центр) */}
-          <path d="M98 76 Q100 75 102 76 L102 164 Q100 165 98 164 Z" fill="#C9A84C" opacity="0.8" />
+          {/* Перетяжка (талия паука) */}
+          <ellipse cx="168" cy="101" rx="3.8" ry="2.8" fill="url(#spiderBodyGrad)" />
 
-          {/* Линии текста — левая страница */}
-          {[96,106,116,126,136,146].map((y, i) => (
-            <line
-              key={`ll${i}`}
-              x1="34" y1={y} x2={i < 2 ? 88 : i < 4 ? 82 : 78} y2={y - 1}
-              stroke="#A07830" strokeWidth="1.1" opacity="0.22"
-            />
-          ))}
-          {/* Заголовок левой страницы */}
-          <rect x="34" y="86" width="42" height="4" rx="2" fill="#A07830" opacity="0.28" />
+          {/* Головогрудь (cephalothorax) */}
+          <ellipse cx="168" cy="93" rx="10.5" ry="11" fill="url(#spiderBodyGrad)" />
+          {/* Блик на головогруди */}
+          <ellipse cx="164" cy="89" rx="3.5" ry="2.8" fill="rgba(255,255,255,0.20)" />
 
+          {/* Глаза — 4 пары (8 глаз) типичных для паука */}
+          <g fill="#E8C97A" opacity="0.90">
+            <circle cx="163" cy="87" r="2.0" />
+            <circle cx="169" cy="86" r="2.0" />
+            <circle cx="175" cy="87" r="1.5" />
+            <circle cx="161" cy="89" r="1.2" />
+          </g>
+          {/* Блики глаз */}
+          <g fill="rgba(255,255,255,0.75)">
+            <circle cx="162.5" cy="86.4" r="0.7" />
+            <circle cx="168.5" cy="85.4" r="0.7" />
+          </g>
+
+          {/* Центральная точка паутины / тело */}
+          <circle cx="168" cy="102" r="3" fill="#C9A84C" opacity="0.6" />
         </g>
 
-        {/* ── График роста — отдельный яркий блок ── */}
-        <g opacity="0.88">
-          {/* Оси */}
-          <line x1="114" y1="98" x2="114" y2="150" stroke="#A07830" strokeWidth="1.2" opacity="0.45" />
-          <line x1="112" y1="150" x2="168" y2="150" stroke="#A07830" strokeWidth="1.2" opacity="0.45" />
-          {/* Столбики роста */}
-          <rect x="119" y="134" width="9" height="16" rx="2.5" fill="#E8C97A" />
-          <rect x="132" y="122" width="9" height="28" rx="2.5" fill="#D4A840" />
-          <rect x="145" y="109" width="9" height="41" rx="2.5" fill="#C9A84C" />
-          <rect x="158" y="98" width="9" height="52" rx="2.5" fill="#A07830" />
-          {/* Линия тренда */}
-          <path d="M123 135 L136 123 L149 111 L162 99" stroke="#6B4E2A" strokeWidth="2" strokeLinecap="round" strokeDasharray="3 2.5" />
-          {/* Стрелка вверх */}
-          <polyline points="158,104 162,97 166,104" stroke="#6B4E2A" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-        </g>
-
-        {/* ── Перьевая ручка ── */}
-        <g opacity="0.55" transform="rotate(-22 88 62)">
-          {/* Корпус ручки */}
-          <rect x="56" y="52" width="8" height="46" rx="4" fill="#C9A84C" />
-          {/* Зажим */}
-          <rect x="62" y="54" width="2" height="38" rx="1" fill="#A07830" opacity="0.7" />
-          {/* Кольцо */}
-          <rect x="55" y="74" width="10" height="4" rx="1" fill="#A07830" opacity="0.8" />
-          {/* Наконечник */}
-          <path d="M57 98 L63 98 L60 112 Z" fill="#7A5A20" />
-          {/* Блик */}
-          <rect x="57" y="56" width="2.5" height="18" rx="1.5" fill="#FDF6EA" opacity="0.5" />
-        </g>
-
-        {/* ── Акцент: звёздочки / блик света (premium touch) ── */}
-        <g opacity="0.3">
-          <circle cx="32" cy="48" r="2" fill="#C9A84C" />
-          <circle cx="36" cy="44" r="1" fill="#C9A84C" />
-          <circle cx="28" cy="45" r="1.2" fill="#C9A84C" />
-        </g>
-        <g opacity="0.22">
-          <circle cx="168" cy="52" r="2.5" fill="#E8C97A" />
-          <circle cx="173" cy="47" r="1.2" fill="#E8C97A" />
+        {/* ── Капли росы на паутине (premium touch) ── */}
+        <g opacity="0.75">
+          <circle cx="187" cy="83" r="2.2" fill="#E8C97A" opacity="0.55" />
+          <circle cx="186.5" cy="82.5" r="0.9" fill="rgba(255,255,255,0.80)" />
+          <circle cx="149" cy="121" r="1.8" fill="#E8C97A" opacity="0.45" />
+          <circle cx="148.5" cy="120.5" r="0.7" fill="rgba(255,255,255,0.75)" />
+          <circle cx="207" cy="141" r="1.6" fill="#E8C97A" opacity="0.38" />
+          <circle cx="206.5" cy="140.5" r="0.6" fill="rgba(255,255,255,0.70)" />
         </g>
       </svg>
 
